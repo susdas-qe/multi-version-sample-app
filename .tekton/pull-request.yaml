@@ -1,0 +1,15 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: user-defined-pipeline
+spec:
+  description: |
+    This pipeline is used in the e2e tests
+  tasks:
+    - name: first-step
+      taskSpec:
+        steps:
+          - image: alpine:latest
+            script: |
+              #!/bin/sh
+              echo "Hello from the user-defined-pipeline"
